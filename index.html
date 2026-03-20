@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BITS Opportunities Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* Landing Page */
+        #landing {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+        }
+
+        #landing h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        #landing > p {
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .opportunities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        .opportunity-card {
+            background: white;
+            color: #333;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .opportunity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+
+        .opportunity-card h3 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .opportunity-card p {
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        /* Form Pages */
+        #internship, #discount, #samples {
+            background: #f5f5f5;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .form-container h1, .form-container h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .form-container .description {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 0.95em;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+        }
+
+        .back-btn {
+            background: #999;
+            margin-top: 15px;
+        }
+
+        .back-btn:hover {
+            background: #777;
+        }
+
+        .promo-badge {
+            background: #ffd700;
+            color: #333;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Rickroll Page */
+        #rickroll {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        #rickroll h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+        }
+
+        #rickroll video {
+            max-width: 90%;
+            width: 560px;
+            border-radius: 10px;
+        }
+
+        #rickroll p {
+            margin-top: 20px;
+        }
+
+        .prank-disclaimer {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.6);
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-size: 0.75em;
+            z-index: 1000;
+        }
+
+        /* Result display */
+        .result-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.1em;
+            line-height: 1.6;
+            display: none;
+        }
+
+        .result-box.show {
+            display: block;
+        }
+
+        .result-name {
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        /* Vibes page */
+        #vibes {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        #vibes h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        #vibes .subtitle {
+            font-size: 1.2em;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        #vibes .form-container {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        #vibes .form-container h2,
+        #vibes .form-container label {
+            color: white;
+        }
+
+        #vibes .form-container .description {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Roast page */
+        .roast-result {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+        }
+
+        /* Fortune page */
+        .fortune-result {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        /* Compliment page */
+        .compliment-result {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .emoji-big {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .redirect-notice {
+            margin-top: 15px;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            #landing h1 {
+                font-size: 2em;
+            }
+            .opportunities-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Landing Page -->
+<div id="landing" class="page active">
+    <div class="prank-disclaimer">This is a prank, do not take seriously</div>
+    <h1>BITS Opportunities Hub</h1>
+    <p>Explore exclusive opportunities for BITS students</p>
+    <div class="opportunities-grid">
+        <div class="opportunity-card" onclick="navigate('internship')">
+            <h3>Find Your Internship</h3>
+            <p>Browse and apply to top internship opportunities</p>
+        </div>
+        <div class="opportunity-card" onclick="navigate('rickroll')">
+            <h3>Special Announcement</h3>
+            <p>Check out our latest announcement</p>
+        </div>
+        <div class="opportunity-card" onclick="navigate('discount')">
+            <h3>Lucky 5% Discount</h3>
+            <p>Get exclusive discount on premium services</p>
+        </div>
+        <div class="opportunity-card" onclick="navigate('samples')">
+            <h3>Free Samples</h3>
+            <p>Tap to learn more about free beverages</p>
+        </div>
+        <div class="opportunity-card" onclick="navigate('fortune')">
+            <h3>Daily Fortune</h3>
+            <p>Discover what the universe has for you</p>
+        </div>
+        <div class="opportunity-card" onclick="navigate('vibes')">
+            <h3>Need a Break?</h3>
+            <p>Tired? Can't sleep? We got you</p>
+        </div>
+        <div class="opportunity-card" onclick="navigate('compliment')">
+            <h3>Compliment Generator</h3>
+            <p>Get your personalized compliment</p>
+        </div>
+        <div class="opportunity-card" onclick="navigate('roast')">
+            <h3>Roast Generator</h3>
+            <p>Think you can handle the heat?</p>
+        </div>
+    </div>
+</div>
+
+<!-- Internship Page -->
+<div id="internship" class="page">
+    <div class="form-container">
+        <h1>Find Your Internship</h1>
+        <p class="description">Access our internship portal with your BITS ID</p>
+        <div class="input-group">
+            <label for="bitsId">BITS ID</label>
+            <input type="text" id="bitsId" placeholder="e.g., 2021A7PS0XXX">
+        </div>
+        <button class="btn" onclick="submitInternship()">Full Access</button>
+        <button class="btn back-btn" onclick="navigate('landing')">Back</button>
+    </div>
+</div>
+
+<!-- Rickroll Page -->
+<div id="rickroll" class="page">
+    <h1>Special Announcement!</h1>
+    <video id="rickrollVideo" width="560" height="315" autoplay>
+        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    </video>
+    <audio id="rickrollAudio" autoplay loop>
+        <source src="https://www.myinstants.com/media/sounds/rickroll.mp3" type="audio/mpeg">
+    </audio>
+    <p>Redirecting in <span id="countdown">2</span> seconds...</p>
+</div>
+
+<!-- Discount Coupon Page -->
+<div id="discount" class="page">
+    <div class="form-container">
+        <div class="promo-badge">EXCLUSIVE 5% DISCOUNT</div>
+        <h2>Get Your CCC Discount</h2>
+        <p class="description">Unlock your exclusive discount coupon! Enter your details to proceed.</p>
+        <div class="input-group">
+            <label for="discountName">Full Name</label>
+            <input type="text" id="discountName" placeholder="Enter your full name">
+        </div>
+        <div class="input-group">
+            <label for="discountPhone">Phone Number</label>
+            <input type="tel" id="discountPhone" placeholder="Enter your phone number">
+        </div>
+        <button class="btn" onclick="submitDiscount()">Get Coupon</button>
+        <button class="btn back-btn" onclick="navigate('landing')">Back</button>
+    </div>
+</div>
+
+<!-- Free Samples Page -->
+<div id="samples" class="page">
+    <div class="form-container">
+        <h2>Free Coffee & Tea Samples</h2>
+        <p class="description">Tap to learn more - Claim your free beverage today!</p>
+        <p class="highlight">Get one free coffee OR tea of your choice!</p>
+        <div class="input-group">
+            <label for="samplesPhone">Mobile Number</label>
+            <input type="tel" id="samplesPhone" placeholder="Enter your mobile number">
+        </div>
+        <button class="btn" onclick="submitSamples()">Get More Details</button>
+        <button class="btn back-btn" onclick="navigate('landing')">Back</button>
+    </div>
+</div>
+
+<!-- Daily Fortune Page -->
+<div id="fortune" class="page">
+    <div class="form-container">
+        <div class="emoji-big">🔮</div>
+        <h2>Daily Fortune</h2>
+        <p class="description">Discover what the universe has in store for you today!</p>
+        <div id="fortuneForm">
+            <div class="input-group">
+                <label for="fortuneName">Enter Your Name</label>
+                <input type="text" id="fortuneName" placeholder="Your name">
+            </div>
+            <button class="btn" onclick="generateFortune()">Reveal My Fortune</button>
+        </div>
+        <div id="fortuneResult" class="result-box fortune-result">
+            <div class="result-name" id="fortuneResultName"></div>
+            <div id="fortuneResultText"></div>
+            <div class="redirect-notice">Redirecting for more insights...</div>
+        </div>
+        <button class="btn back-btn" onclick="navigate('landing')">Back</button>
+    </div>
+</div>
+
+<!-- Student Vibes / Break Page -->
+<div id="vibes" class="page">
+    <h1>Need a Break?</h1>
+    <p class="subtitle">Tired? Can't sleep? We got you.</p>
+    <div class="form-container">
+        <h2>Relaxation Portal</h2>
+        <p class="description">Enter your details to access calming content and study tips</p>
+        <div class="input-group">
+            <label for="vibesName">Your Name</label>
+            <input type="text" id="vibesName" placeholder="Enter your name">
+        </div>
+        <div class="input-group">
+            <label for="vibesPhone">Phone Number</label>
+            <input type="tel" id="vibesPhone" placeholder="For personalized recommendations">
+        </div>
+        <button class="btn" onclick="submitVibes()">Get Relaxation Tips</button>
+        <button class="btn back-btn" onclick="navigate('landing')">Back</button>
+    </div>
+</div>
+
+<!-- Compliment Generator Page -->
+<div id="compliment" class="page">
+    <div class="form-container">
+        <div class="emoji-big">💖</div>
+        <h2>Compliment Generator</h2>
+        <p class="description">Everyone deserves to feel special! Get your personalized compliment.</p>
+        <div id="complimentForm">
+            <div class="input-group">
+                <label for="complimentName">Enter Your Name</label>
+                <input type="text" id="complimentName" placeholder="Your name">
+            </div>
+            <button class="btn" onclick="generateCompliment()">Get My Compliment</button>
+        </div>
+        <div id="complimentResult" class="result-box compliment-result">
+            <div class="result-name" id="complimentResultName"></div>
+            <div id="complimentResultText"></div>
+            <div class="redirect-notice">Sharing more love...</div>
+        </div>
+        <button class="btn back-btn" onclick="navigate('landing')">Back</button>
+    </div>
+</div>
+
+<!-- Roast Generator Page -->
+<div id="roast" class="page">
+    <div class="form-container">
+        <div class="emoji-big">🔥</div>
+        <h2>Roast Generator</h2>
+        <p class="description">Think you can handle the heat? Get roasted!</p>
+        <div id="roastForm">
+            <div class="input-group">
+                <label for="roastName">Enter Your Name</label>
+                <input type="text" id="roastName" placeholder="Your name (if you dare)">
+            </div>
+            <button class="btn" onclick="generateRoast()">Roast Me!</button>
+        </div>
+        <div id="roastResult" class="result-box roast-result">
+            <div class="result-name" id="roastResultName"></div>
+            <div id="roastResultText"></div>
+            <div class="redirect-notice">More burns incoming...</div>
+        </div>
+        <button class="btn back-btn" onclick="navigate('landing')">Back</button>
+    </div>
+</div>
+
+<script>
+    // Configuration - Replace with your actual Google Form URL
+    const GOOGLE_FORM_URL = "https://forms.gle/REPLACE_WITH_YOUR_FORM_ID";
+
+    let rickrollTimer = null;
+
+    // Fortune templates
+    const fortunes = [
+        "The stars say your next exam will go surprisingly well... if you actually study.",
+        "A mysterious stranger will share their notes with you. Accept them gratefully.",
+        "Your WiFi will work perfectly today. Use this blessing wisely.",
+        "The mess food will actually taste good this week. Miracles do happen.",
+        "You will find money in your old jeans. It's Rs. 10, but still.",
+        "Your crush will notice you today. Make sure you're not in your pajamas.",
+        "An unexpected assignment is coming. Start panicking now or later, your choice.",
+        "The attendance gods will be in your favor. Proxy secured.",
+        "You will wake up before your alarm tomorrow. Use this power wisely.",
+        "A friend will treat you to food soon. Keep manifesting.",
+        "Your procrastination will somehow work out. Don't question it.",
+        "The next auto driver won't overcharge you. Mark this day.",
+        "You'll finally understand that one concept you've been struggling with.",
+        "Someone will share their premium subscription with you. Good times ahead.",
+        "Your group project members will actually contribute. Rare but possible."
+    ];
+
+    // Compliment templates
+    const compliments = [
+        "Your vibe is immaculate. Main character energy fr.",
+        "You're the friend everyone wishes they had. Absolute gem.",
+        "Your smile could literally cure Monday blues.",
+        "The way you handle stress? Iconic. Teach us your ways.",
+        "You're going to do amazing things. The world better be ready.",
+        "Your presence makes group projects bearable. That's a superpower.",
+        "You could charm your way out of any attendance shortage.",
+        "Your energy is contagious in the best way possible.",
+        "You're smarter than you give yourself credit for. Trust.",
+        "People feel comfortable around you. That's rare and beautiful.",
+        "Your fashion sense is elite. Even in college hoodies.",
+        "You have the kind of laugh that makes everyone else smile.",
+        "Your determination is inspiring, even when you're procrastinating.",
+        "You're the perfect balance of chill and chaos. Respect.",
+        "The world needs more people like you. No cap."
+    ];
+
+    // Roast templates
+    const roasts = [
+        "Your sleep schedule is so bad, even your dark circles have dark circles.",
+        "You've said 'I'll start studying tomorrow' more times than you've actually studied.",
+        "Your attendance is so low, even the professor forgot your face.",
+        "You put the 'pro' in procrastination. Not a compliment.",
+        "Your GPA and your bank balance are competing for who can go lower.",
+        "You've mastered the art of looking busy while doing absolutely nothing.",
+        "Your 'quick 5-minute break' has been going on for 3 semesters.",
+        "Even your alarm has given up on you at this point.",
+        "You've used 'my laptop crashed' as an excuse so much, your laptop is offended.",
+        "Your cooking skills are why instant noodles were invented.",
+        "You say 'on my way' when you haven't even left your bed.",
+        "Your browser history is 90% 'how to be productive' articles you never read.",
+        "You've started more Netflix series than assignments.",
+        "Your 'I'll sleep early tonight' is the biggest lie you tell yourself daily.",
+        "You treat deadlines like suggestions. Brave, but foolish."
+    ];
+
+    function navigate(page) {
+        window.location.hash = page;
+    }
+
+    function showPage(pageId) {
+        // Clear any existing rickroll timer
+        if (rickrollTimer) {
+            clearInterval(rickrollTimer);
+            rickrollTimer = null;
+        }
+
+        // Stop rickroll audio/video if leaving that page
+        const audio = document.getElementById('rickrollAudio');
+        const video = document.getElementById('rickrollVideo');
+        if (audio) audio.pause();
+        if (video) video.pause();
+
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+
+        // Reset generator forms
+        resetGenerators();
+
+        // Show the requested page
+        const targetPage = document.getElementById(pageId);
+        if (targetPage) {
+            targetPage.classList.add('active');
+
+            // Start rickroll if that's the page
+            if (pageId === 'rickroll') {
+                startRickroll();
+            }
+        }
+    }
+
+    function resetGenerators() {
+        // Reset fortune
+        document.getElementById('fortuneForm').style.display = 'block';
+        document.getElementById('fortuneResult').classList.remove('show');
+        document.getElementById('fortuneName').value = '';
+
+        // Reset compliment
+        document.getElementById('complimentForm').style.display = 'block';
+        document.getElementById('complimentResult').classList.remove('show');
+        document.getElementById('complimentName').value = '';
+
+        // Reset roast
+        document.getElementById('roastForm').style.display = 'block';
+        document.getElementById('roastResult').classList.remove('show');
+        document.getElementById('roastName').value = '';
+    }
+
+    function handleHashChange() {
+        const hash = window.location.hash.slice(1) || 'landing';
+        showPage(hash);
+    }
+
+    function submitInternship() {
+        const bitsId = document.getElementById('bitsId').value.trim();
+        if (bitsId) {
+            redirectToForm();
+        }
+    }
+
+    function submitDiscount() {
+        const name = document.getElementById('discountName').value.trim();
+        const phone = document.getElementById('discountPhone').value.trim();
+        if (name && phone) {
+            redirectToForm();
+        }
+    }
+
+    function submitSamples() {
+        const phone = document.getElementById('samplesPhone').value.trim();
+        if (phone) {
+            redirectToForm();
+        }
+    }
+
+    function submitVibes() {
+        const name = document.getElementById('vibesName').value.trim();
+        const phone = document.getElementById('vibesPhone').value.trim();
+        if (name && phone) {
+            redirectToForm();
+        }
+    }
+
+    function generateFortune() {
+        const name = document.getElementById('fortuneName').value.trim();
+        if (!name) return;
+
+        const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+
+        document.getElementById('fortuneForm').style.display = 'none';
+        document.getElementById('fortuneResultName').textContent = name + "'s Fortune:";
+        document.getElementById('fortuneResultText').textContent = fortune;
+        document.getElementById('fortuneResult').classList.add('show');
+
+        setTimeout(redirectToForm, 3000);
+    }
+
+    function generateCompliment() {
+        const name = document.getElementById('complimentName').value.trim();
+        if (!name) return;
+
+        const compliment = compliments[Math.floor(Math.random() * compliments.length)];
+
+        document.getElementById('complimentForm').style.display = 'none';
+        document.getElementById('complimentResultName').textContent = "Hey " + name + "!";
+        document.getElementById('complimentResultText').textContent = compliment;
+        document.getElementById('complimentResult').classList.add('show');
+
+        setTimeout(redirectToForm, 3000);
+    }
+
+    function generateRoast() {
+        const name = document.getElementById('roastName').value.trim();
+        if (!name) return;
+
+        const roast = roasts[Math.floor(Math.random() * roasts.length)];
+
+        document.getElementById('roastForm').style.display = 'none';
+        document.getElementById('roastResultName').textContent = name + ", here's your roast:";
+        document.getElementById('roastResultText').textContent = roast;
+        document.getElementById('roastResult').classList.add('show');
+
+        setTimeout(redirectToForm, 3000);
+    }
+
+    function redirectToForm() {
+        window.location.href = GOOGLE_FORM_URL;
+    }
+
+    function startRickroll() {
+        // Reset countdown
+        document.getElementById('countdown').textContent = '2';
+
+        // Try to play audio
+        const audio = document.getElementById('rickrollAudio');
+        if (audio) {
+            audio.currentTime = 0;
+            audio.play().catch(() => {});
+        }
+
+        let count = 2;
+        rickrollTimer = setInterval(() => {
+            count--;
+            document.getElementById('countdown').textContent = count;
+            if (count <= 0) {
+                clearInterval(rickrollTimer);
+                rickrollTimer = null;
+                setTimeout(redirectToForm, 2000);
+            }
+        }, 1000);
+    }
+
+    // Initialize
+    window.addEventListener('hashchange', handleHashChange);
+    window.addEventListener('load', handleHashChange);
+</script>
+
+</body>
+</html>
